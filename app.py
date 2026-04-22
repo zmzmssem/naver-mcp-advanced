@@ -7,7 +7,6 @@ import html
 
 app = FastAPI()
 
-# Render 환경변수
 NAVER_CLIENT_ID = os.getenv("NAVER_CLIENT_ID")
 NAVER_CLIENT_SECRET = os.getenv("NAVER_CLIENT_SECRET")
 
@@ -157,11 +156,9 @@ async def mcp_endpoint(request: Request):
             payload["error"]["data"] = data
         return payload
 
-    # notification은 응답 본문 없이 종료
     if isinstance(method, str) and method.startswith("notifications/"):
         return Response(status_code=204)
 
-    # initialize
     if method == "initialize":
         return success({
             "protocolVersion": "2025-03-26",
@@ -169,12 +166,11 @@ async def mcp_endpoint(request: Request):
                 "tools": {}
             },
             "serverInfo": {
-                "name": "naver-mcp",
-                "version": "1.1.0"
+                "name": "naver-mcp-advanced",
+                "version": "1.0.0"
             }
         })
 
-    # 도구 목록
     if method == "tools/list":
         return success({
             "tools": [
@@ -223,7 +219,6 @@ async def mcp_endpoint(request: Request):
             ]
         })
 
-    # 도구 실행
     if method == "tools/call":
         tool_name = params.get("name")
         arguments = params.get("arguments", {})
